@@ -1,0 +1,8 @@
+flask==2.3.2
+easyocr==1.6.2
+torch        # torch version will be resolved by pip; for CPU-only you may want specific wheel
+transformers==4.40.0
+sentencepiece
+pyttsx3==2.90
+Pillow==9.5.0
+werkzeug==2.3.6

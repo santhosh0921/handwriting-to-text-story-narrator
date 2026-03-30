@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Handwriting → Text Story Narrator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Handwriting → Text Story Narrator</h1>
+      <p>Upload a photo/scan of your handwritten notes &amp; get a cleaned up narrated story.</p>
+
+      <form method="POST" enctype="multipart/form-data">
+        <label class="file-label">Choose handwriting image:
+          <input type="file" name="handwriting" accept="image/*" required>
+        </label>
+        <button type="submit" class="btn">Convert & Narrate</button>
+      </form>
+
+      <hr/>
+      <p class="footnote">Uses EasyOCR for handwriting, a small transformers model for story generation, and local TTS.</p>
+    </div>
+  </body>
+</html>

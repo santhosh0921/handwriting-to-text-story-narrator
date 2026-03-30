@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Result — Handwriting Narrator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Converted & Narrated</h1>
+
+      <div class="card">
+        <h3>Uploaded Image</h3>
+        <img src="{{ url_for('uploaded_file', filename=image_filename) }}" alt="uploaded" class="uploaded-img">
+      </div>
+
+      <div class="card">
+        <h3>OCR — Raw Extracted Text</h3>
+        <pre class="raw-text">{{ raw_text }}</pre>
+      </div>
+
+      <div class="card">
+        <h3>Generated Story (Narration)</h3>
+        <p class="story-text">{{ story }}</p>
+
+        {% if audio_filename %}
+          <audio controls>
+            <source src="{{ url_for('uploaded_file', filename=audio_filename) }}">
+            Your browser does not support the audio element.
+          </audio>
+        {% else %}
+          <p><em>Audio generation unavailable on this system. The story will still display.</em></p>
+        {% endif %}
+      </div>
+
+      <p><a href="{{ url_for('index') }}">Process another image</a></p>
+    </div>
+  </body>
+</html>
